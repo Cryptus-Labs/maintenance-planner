@@ -47,10 +47,18 @@ The theme switch in the header changes between [Disco Diner](docs/disco-diner.jp
 - The hosted page loads from GitHub Pages. The planner has no analytics or form submissions. Links you open and content you copy go to the destinations you choose.
 - Check dates, time zones, instructions, and contact details before sending. If a clock change makes the window ambiguous, use UTC or adjust the times.
 
+## Free use and sharing
+
+Anyone can use Maintenance Planner for free, including businesses. **No credit is required in the emails, chat messages, or IT plans you create.**
+
+You can modify the planner and share it for free. Keep the [license](LICENSE) with every copy, keep Cryptus Labs credit visible in the interface, and share under the same terms. You may not sell the planner or charge for access to it.
+
+Select **License** in the footer to read the terms offline. The embedded [Inter](https://github.com/rsms/inter) font has its own SIL Open Font License in `index.html`.
+
 ## Feedback
 
 [Open an issue](https://github.com/Cryptus-Labs/maintenance-planner/issues/new) with the steps to reproduce the problem, your browser, and what you expected. Use fictional service names and sample data. Issues are public.
 
 ---
 
-A [Cryptus Labs](https://github.com/Cryptus-Labs) project from Cryptus Consulting, LLC. The embedded [Inter](https://github.com/rsms/inter) font includes its SIL Open Font License in `index.html`.
+A [Cryptus Labs](https://github.com/Cryptus-Labs) project from Cryptus Consulting, LLC.

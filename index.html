@@ -14,9 +14,12 @@ html[data-mode="dark"]{background:#0c091d;color:#b5adce;color-scheme:dark}
 body{margin:0 auto;padding:clamp(10px,2.5vw,32px) clamp(8px,2.2vw,28px);max-width:1140px;font:14px/1.5 "Inter Variable","Inter",system-ui,sans-serif}
 main{box-sizing:border-box}
 footer{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12px;margin:18px auto 0}
-footer a{color:inherit;text-underline-offset:3px}
-footer a:hover{text-decoration-thickness:2px}
-footer a:focus-visible{outline:2px solid;outline-offset:3px}
+footer button{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+footer :is(a,button){color:inherit;text-underline-offset:3px}
+#license-terms{font-size:14px;line-height:1.55;white-space:pre-line;margin:18px auto 0;max-width:66ch}
+#license-terms::first-line{font-weight:650}
+footer :is(a,button):hover{text-decoration-thickness:2px}
+footer :is(a,button):focus-visible{outline:2px solid;outline-offset:3px}
 /*
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -761,10 +764,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div id="cl-pop" class="cl-pop" role="dialog" hidden></div>
 </main>
 <footer>
-  <span>Cryptus Labs · v0.1.0</span>
+  <span>Cryptus Labs · v0.1.1</span>
   <a href="https://github.com/Cryptus-Labs/maintenance-planner" target="_blank" rel="noopener noreferrer">View on GitHub</a>
   <a href="https://github.com/Cryptus-Labs/maintenance-planner/releases/latest/download/maintenance-planner.html">Download HTML</a>
+  <button type="button" id="license-toggle" aria-expanded="false" aria-controls="license-terms">License</button>
 </footer>
+<section id="license-terms" aria-label="Maintenance Planner license" hidden>
+Maintenance Planner — Free use and sharing
+
+Copyright (c) 2026 Cryptus Consulting, LLC (Cryptus Labs)
+
+Anyone may use and modify Maintenance Planner for free, including for business purposes.
+
+You may share the original planner or a modified version only for free and under these same terms. You may not sell the planner or charge for access to it.
+
+Keep this license with every copy. Keep a clear, visible credit to Cryptus Labs in the planner’s interface, including in modified versions.
+
+You may use, edit, and share the emails, chat messages, and plans you create without paying a fee or crediting Cryptus Labs.
+
+The embedded Inter font remains under the SIL Open Font License included in the HTML file.
+
+The planner is provided as is, without warranties. To the extent permitted by law, the authors and copyright holder are not liable for damages arising from its use.
+</section>
 <script>
 (()=>{
   const root=document.getElementById('cl-maint');
@@ -1587,6 +1608,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   }
   sparkle(-26,17,2,'#dcfcff');sparkle(38,37,2,'#ffe7ae');
+})();
+</script>
+<script>
+(()=>{
+  const toggle=document.getElementById('license-toggle');
+  const terms=document.getElementById('license-terms');
+  toggle.addEventListener('click',()=>{
+    terms.hidden=!terms.hidden;
+    toggle.setAttribute('aria-expanded',String(!terms.hidden));
+    if(!terms.hidden)terms.scrollIntoView({block:'nearest'});
+  });
 })();
 </script>
 </body>
